@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio – Kerry Cherestal</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+    rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet">
+  
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    /* Porfolio Specific Styles (Keeping grid logic) */
+    .kc-section {
+      background: var(--bg);
+      padding: 140px 32px 90px; /* More top padding for fixed navbar */
+      font-family: 'Inter', sans-serif;
+      color: var(--white);
+    }
+
+        .kc-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .kc-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 52px;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .kc-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .kc-eyebrow::before,
+        .kc-eyebrow::after {
+            content: '';
+            display: block;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.5;
+        }
+
+        .kc-eyebrow::before {
+            width: 24px;
+        }
+
+        .kc-eyebrow::after {
+            width: 24px;
+        }
+
+        .kc-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(34px, 4.5vw, 54px);
+            font-weight: 700;
+            line-height: 1.06;
+            letter-spacing: -0.02em;
+            color: var(--white);
+        }
+
+        .kc-title span {
+            color: var(--gold);
+        }
+
+        .kc-cta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Syne', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            padding: 11px 22px;
+            border-radius: 50px;
+            transition: all 0.3s var(--ease);
+            white-space: nowrap;
+            flex-shrink: 0;
+            align-self: flex-end;
+        }
+
+        .kc-cta-link:hover {
+            background: var(--gold-glow);
+            border-color: var(--gold);
+        }
+
+        .kc-cta-link:hover svg {
+            transform: translate(3px, -3px);
+        }
+
+        .kc-cta-link svg {
+            transition: transform 0.3s var(--ease);
+        }
+
+        /* Filters */
+        .kc-filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .kc-filter {
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.25s var(--ease);
+        }
+
+        .kc-filter:hover {
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .kc-filter.active {
+            background: var(--gold);
+            color: #0d0d0d;
+            border-color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Grid */
+        .kc-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+
+        /* Card */
+        .kc-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: border-color 0.35s var(--ease),
+                transform 0.35s var(--ease),
+                background 0.35s var(--ease);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .kc-card:hover {
+            border-color: var(--border-h);
+            background: var(--bg-card-h);
+            transform: translateY(-5px);
+        }
+
+        .kc-card--lg {
+            grid-column: span 7;
+        }
+
+        .kc-card--md {
+            grid-column: span 5;
+        }
+
+        .kc-card--half {
+            grid-column: span 6;
+        }
+
+        /* Thumb */
+        .kc-thumb {
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .kc-card--lg .kc-thumb {
+            aspect-ratio: 16/9;
+        }
+
+        .kc-card--md .kc-thumb {
+            aspect-ratio: 4/3;
+        }
+
+        .kc-card--half .kc-thumb {
+            aspect-ratio: 16/9;
+        }
+
+        .kc-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.75) saturate(0.85);
+            transition: transform 0.6s var(--ease), filter 0.6s var(--ease);
+        }
+
+        .kc-card:hover .kc-thumb img {
+            transform: scale(1.06);
+            filter: brightness(0.9) saturate(1);
+        }
+
+        .kc-thumb::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.45s var(--ease);
+        }
+
+        .kc-card:hover .kc-thumb::after {
+            width: 100%;
+        }
+
+        .kc-arrow-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+        }
+
+        .kc-card:hover .kc-arrow-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .kc-arrow-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Body */
+        .kc-body {
+            padding: 20px 22px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .kc-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .kc-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .kc-tag {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 3px 10px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+        }
+
+        .kc-tag--gold {
+            color: var(--gold);
+            background: rgba(201, 168, 76, 0.08);
+            border-color: rgba(201, 168, 76, 0.2);
+        }
+
+        .kc-year {
+            font-size: 11px;
+            color: var(--muted);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .kc-card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(16px, 1.8vw, 21px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            color: var(--white);
+            transition: color 0.25s;
+        }
+
+        .kc-card:hover .kc-card-title {
+            color: var(--gold-light);
+        }
+
+        .kc-card-desc {
+            font-size: 13px;
+            line-height: 1.65;
+            color: var(--muted);
+        }
+
+        .kc-card-footer {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .kc-card-cta {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.25s var(--ease);
+        }
+
+        .kc-card:hover .kc-card-cta {
+            gap: 10px;
+        }
+
+        /* Bottom CTA */
+        .kc-bottom {
+            text-align: center;
+            margin-top: 52px;
+        }
+
+        .kc-whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gold);
+            color: #0d0d0d;
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 15px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .kc-whatsapp-btn:hover {
+            background: var(--gold-light);
+            transform: scale(1.03);
+        }
+
+        .kc-note {
+            margin-top: 12px;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+
+            .kc-card--lg,
+            .kc-card--md,
+            .kc-card--half {
+                grid-column: span 12;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .kc-section {
+                padding: 64px 20px;
+            }
+
+            .kc-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+
+<body style="background: var(--bg); color: var(--white);">
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Kerry<span>.</span></a>
+
+      <ul class="nav-links">
+        <li><a href="index.html#accueil">Accueil</a></li>
+        <li><a href="A propos.html">À propos</a></li>
+        <li><a href="index.html#avantages">Pourquoi nous?</a></li>
+        <li><a href="index.html#Services">Services</a></li>
+        <li><a href="porfolio.html" class="active">Projets</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/50941570822" class="nav-btn mob-show">
+          Travailler avec moi
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2.5 6H9.5M6.5 3L9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+        <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <nav class="nav-mobile" id="nav-mobile">
+    <a href="index.html#accueil">Accueil</a>
+    <a href="A propos.html">À propos</a>
+    <a href="index.html#avantages">Pourquoi nous?</a>
+    <a href="index.html#Services">Services</a>
+    <a href="porfolio.html">Projets</a>
+    <div class="mob-divider"></div>
+    <a href="https://wa.me/50941570822" class="nav-btn">Travailler avec moi →</a>
+  </nav>
+
+  <!-- =============================================
+  SECTION PORTFOLIO – Kerry Cherestal
+  ============================================= -->
+  <section class="kc-section" id="Projets">
+    <div class="kc-inner">
+
+      <!-- En-tête -->
+      <div class="kc-header" data-aos="fade-up">
+        <div>
+          <p class="kc-eyebrow">Portfolio</p>
+          <h2 class="kc-title">Ce que j'ai réalisé<br>pour mes <span>clients</span></h2>
+        </div>
+      </div>
+
+      <!-- Filtres -->
+      <div class="kc-filters" data-aos="fade-up" data-aos-delay="100">
+        <button class="kc-filter active" data-f="all">Tous</button>
+        <button class="kc-filter" data-f="web">Développement Web</button>
+        <button class="kc-filter" data-f="design">Design UX/UI</button>
+        <button class="kc-filter" data-f="branding">Identité Visuelle</button>
+      </div>
+
+            <!-- Grille -->
+            <div class="kc-grid" id="kcGrid">
+
+        <!-- Projet 1 — Grande carte -->
+        <a href="Projet/projet_1.html" class="kc-card kc-card--lg" data-cat="web" data-aos="fade-up" data-aos-delay="200">
+                    <div class="kc-thumb">
+                        <img src="https://snow-moose-170667.hostingersite.com/wp-content/uploads/2026/02/Projet-1-1024x683.jpg"
+                            alt="Projet site web N°1" loading="lazy">
+                        <div class="kc-arrow-btn">
+                            <svg viewBox="0 0 14 14" fill="none">
+                                <path d="M2 12L12 2M12 2H5M12 2V9" stroke="#0d0d0d" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kc-body">
+                        <div class="kc-meta">
+                            <div class="kc-tags">
+                                <span class="kc-tag kc-tag--gold">Featured</span>
+                                <span class="kc-tag">Développement Web</span>
+                            </div>
+                            <span class="kc-year">2025</span>
+                        </div>
+                        <h3 class="kc-card-title">Projet site web N°1</h3>
+                        <p class="kc-card-desc">Analyse du parcours visiteur et identification du potentiel caché — site
+                            repensé pour convertir et générer des leads qualifiés.</p>
+                        <div class="kc-card-footer">
+                            <span class="kc-card-cta">Voir le projet →</span>
+                        </div>
+                    </div>
+                </a>
+
+        <!-- Projet 2 — Carte moyenne -->
+        <a href="Projet/projet_2.html" class="kc-card kc-card--md" data-cat="design" data-aos="fade-up" data-aos-delay="300">
+                    <div class="kc-thumb">
+                        <img src="https://snow-moose-170667.hostingersite.com/wp-content/uploads/2026/02/Projet-2-1024x683.jpg"
+                            alt="Projet site web N°2" loading="lazy">
+                        <div class="kc-arrow-btn">
+                            <svg viewBox="0 0 14 14" fill="none">
+                                <path d="M2 12L12 2M12 2H5M12 2V9" stroke="#0d0d0d" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kc-body">
+                        <div class="kc-meta">
+                            <div class="kc-tags">
+                                <span class="kc-tag">Design UX/UI</span>
+                            </div>
+                            <span class="kc-year">2025</span>
+                        </div>
+                        <h3 class="kc-card-title">Projet site web N°2</h3>
+                        <p class="kc-card-desc">Plan sur-mesure pour transformer le site en machine à générer des leads
+                            qualifiés.</p>
+                        <div class="kc-card-footer">
+                            <span class="kc-card-cta">Voir le projet →</span>
+                        </div>
+                    </div>
+                </a>
+
+        <!-- Projet 3 — Demi -->
+        <a href="Projet/projet_3.html" class="kc-card kc-card--half" data-cat="branding" data-aos="fade-up" data-aos-delay="400">
+                    <div class="kc-thumb">
+                        <img src="https://snow-moose-170667.hostingersite.com/wp-content/uploads/2026/02/Projet-3-1024x683.jpg"
+                            alt="Projet site web N°3" loading="lazy">
+                        <div class="kc-arrow-btn">
+                            <svg viewBox="0 0 14 14" fill="none">
+                                <path d="M2 12L12 2M12 2H5M12 2V9" stroke="#0d0d0d" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kc-body">
+                        <div class="kc-meta">
+                            <div class="kc-tags">
+                                <span class="kc-tag">Identité Visuelle</span>
+                            </div>
+                            <span class="kc-year">2024</span>
+                        </div>
+                        <h3 class="kc-card-title">Projet site web N°3</h3>
+                        <p class="kc-card-desc">Analyse visiteurs et identification du potentiel caché pour booster la
+                            croissance.</p>
+                        <div class="kc-card-footer">
+                            <span class="kc-card-cta">Voir le projet →</span>
+                        </div>
+                    </div>
+                </a>
+
+        <!-- Projet 4 — Demi -->
+        <a href="#" class="kc-card kc-card--half" data-cat="web" data-aos="fade-up" data-aos-delay="500">
+                    <div class="kc-thumb">
+                        <img src="https://snow-moose-170667.hostingersite.com/wp-content/uploads/2026/02/Projet-4-1024x683.jpg"
+                            alt="Projet site web N°4" loading="lazy">
+                        <div class="kc-arrow-btn">
+                            <svg viewBox="0 0 14 14" fill="none">
+                                <path d="M2 12L12 2M12 2H5M12 2V9" stroke="#0d0d0d" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kc-body">
+                        <div class="kc-meta">
+                            <div class="kc-tags">
+                                <span class="kc-tag">Développement Web</span>
+                            </div>
+                            <span class="kc-year">2024</span>
+                        </div>
+                        <h3 class="kc-card-title">Projet site web N°4</h3>
+                        <p class="kc-card-desc">Création d'un plan stratégique pour générer des leads et augmenter les
+                            conversions.</p>
+                        <div class="kc-card-footer">
+                            <span class="kc-card-cta">Voir le projet →</span>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+
+      <!-- CTA bas -->
+      <div class="kc-bottom" data-aos="fade-up">
+        <a href="https://wa.me/50941570822?text=Bonjour%20!%20Je%20souhaite%20réserver%20mon%20audit%20gratuit%20pour%20améliorer%20ma%20présence%20en%20ligne."
+          class="kc-whatsapp-btn">
+          📲 Réserver mon audit gratuit
+        </a>
+        <p class="kc-note">Sans engagement</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a href="index.html" class="footer-logo">Kerry<span>.</span></a>
+    <div class="footer-socials">
+      <a href="https://wa.me/50941570822">WhatsApp</a>
+      <a href="https://www.linkedin.com/in/kerry-cherestal-0b3a7a1b4/">LinkedIn</a>
+      <a href="#">Instagram</a>
+      <a href="#">Behance</a>
+    </div>
+    <p class="copyright">&copy; 2024 Kerry Cherestal. Tous droits réservés.</p>
+  </footer>
+
+  <!-- AOS Script -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: 'ease-out-cubic',
+      offset: 120,
+    });
+  </script>
+
+  <script>
+    // Navbar Scroll & Mobile Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('nav-mobile');
+    const navbarHeader = document.getElementById('navbar');
+
+    if (navbarHeader) {
+      window.addEventListener('scroll', () => {
+        navbarHeader.classList.toggle('scrolled', window.scrollY > 20);
+      });
+    }
+
+    if (hamburger && mobileNav) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        mobileNav.classList.toggle('open');
+      });
+
+      // Close mobile nav on link click
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('open');
+          mobileNav.classList.remove('open');
+        });
+      });
+    }
+
+    // Portfolio Filtering Logic
+    (function () {
+      const btns = document.querySelectorAll('.kc-filter');
+      const cards = document.querySelectorAll('.kc-card[data-cat]');
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.f;
+          cards.forEach(card => {
+            const show = (f === 'all' || card.dataset.cat === f);
+            card.style.display = show ? 'flex' : 'none';
+          });
+          setTimeout(() => {
+            AOS.refresh();
+          }, 100);
+        });
+      });
+    })();
+  </script>
+
+</html>
